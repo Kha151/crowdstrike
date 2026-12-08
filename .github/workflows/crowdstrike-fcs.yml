@@ -22,7 +22,7 @@ jobs:
         uses: CrowdStrike/fcs-action@v5.0.4
         with:
           falcon_client_id: ${{ vars.FALCON_CLIENT_ID }}
-          falcon_region: us-1
+          falcon_region: us-2
           scan_type: iac
           path: .
           project_name: ${{ github.repository }}/${{ github.ref_name }}
@@ -33,7 +33,7 @@ jobs:
         uses: CrowdStrike/fcs-action@v5.0.4
         with:
           falcon_client_id: ${{ vars.FALCON_CLIENT_ID }}
-          falcon_region: us-1
+          falcon_region: us-2
           scan_type: image
           image: ${{ vars.FCS_IMAGE }}
         env:
