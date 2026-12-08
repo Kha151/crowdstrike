@@ -58,6 +58,7 @@ jobs:
         with:
           server_address: ${{ secrets.SMTP_SERVER }}
           server_port: ${{ vars.SMTP_PORT }}
+          secure: true
           username: ${{ secrets.SMTP_USERNAME }}
           password: ${{ secrets.SMTP_PASSWORD }}
           subject: "CrowdStrike FCS scan ${{ job.status }}: ${{ github.repository }}"
@@ -68,5 +69,4 @@ jobs:
 
             Repository: ${{ github.repository }}
             Branch/ref: ${{ github.ref_name }}
-            Workflow: ${{ github.workflow }}
-            Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}  
+            Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
