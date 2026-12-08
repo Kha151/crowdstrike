@@ -13,23 +13,36 @@ permissions:
 jobs:
   fcs-scan:
     runs-on: ubuntu-latest
-
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Scan Infrastructure as Code
+      - name: Scan Dockerfile
         uses: CrowdStrike/fcs-action@v5.0.4
         with:
           falcon_client_id: ${{ vars.FALCON_CLIENT_ID }}
           falcon_region: us-2
           scan_type: iac
-          path: .
+          path: ./Dockerfile
           project_name: ${{ github.repository }}/${{ github.ref_name }}
         env:
           FALCON_CLIENT_SECRET: ${{ secrets.FALCON_CLIENT_SECRET }}
 
-      - name: Scan container image
+      - name: Load Docker image archive
+        env:
+          FCS_IMAGE_TAR: ${{ vars.FCS_IMAGE_TAR }}
+        run: |
+          if [ -z "$FCS_IMAGE_TAR" ]; then
+            echo "Set the FCS_IMAGE_TAR repository variable to the path of the Docker image archive in the checked-out workspace."
+            exit 1
+          fi
+          if [ ! -f "$FCS_IMAGE_TAR" ]; then
+            echo "Docker image archive not found: $FCS_IMAGE_TAR"
+            exit 1
+          fi
+          docker load --input "$FCS_IMAGE_TAR"
+
+      - name: CrowdStrike FCS CLI GitHub Action
         uses: CrowdStrike/fcs-action@v5.0.4
         with:
           falcon_client_id: ${{ vars.FALCON_CLIENT_ID }}
