@@ -12,13 +12,13 @@ permissions:
 
 jobs:
   fcs-scan:
-    name: CrowdStrike FCS scans
     runs-on: ubuntu-latest
+
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: CrowdStrike FCS CLI GitHub Action (IaC)
+      - name: Scan Infrastructure as Code
         uses: CrowdStrike/fcs-action@v5.0.4
         with:
           falcon_client_id: ${{ vars.FALCON_CLIENT_ID }}
@@ -29,7 +29,7 @@ jobs:
         env:
           FALCON_CLIENT_SECRET: ${{ secrets.FALCON_CLIENT_SECRET }}
 
-      - name: CrowdStrike FCS CLI GitHub Action (container image)
+      - name: Scan container image
         uses: CrowdStrike/fcs-action@v5.0.4
         with:
           falcon_client_id: ${{ vars.FALCON_CLIENT_ID }}
