@@ -63,7 +63,7 @@ jobs:
           password: ${{ secrets.SMTP_PASSWORD }}
           subject: "CrowdStrike FCS scan ${{ job.status }}: ${{ github.repository }}"
           to: ${{ secrets.ALERT_EMAIL_TO }}
-          from: ${{ secrets.ALERT_EMAIL_FROM }}
+          from: ${{ secrets.SMTP_USERNAME }}
           body: |
             CrowdStrike FCS workflow result: ${{ job.status }}
 
